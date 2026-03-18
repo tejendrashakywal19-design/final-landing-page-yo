@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Not Found — Wealth Code Series</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'Arial', 'Helvetica', 'sans-serif'],
+                    },
+                    colors: {
+                        wc: {
+                            beige: "#F5EEDC",
+                            "soft-beige": "#EDE4CC",
+                            black: "#1A1A1A",
+                            gray: "#6F6A5E",
+                            gold: "#D4AF37",
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-wc-beige font-sans text-wc-black min-h-screen flex flex-col">
+    <nav class="h-16 flex items-center justify-between px-6 bg-wc-beige border-b border-wc-gold/30">
+        <a href="index.html" class="flex items-center gap-1.5 no-underline">
+            <span class="text-base font-bold text-wc-black tracking-[1px]">WEALTH CODE</span>
+            <span class="text-[11px] text-wc-gray">Series</span>
+        </a>
+    </nav>
+
+    <main class="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
+        <h1 class="text-6xl md:text-8xl font-bold text-wc-gold mb-4">404</h1>
+        <h2 class="text-2xl md:text-3xl font-bold text-wc-black mb-6">Page Not Found</h2>
+        <p class="text-wc-gray max-w-[480px] mb-8 leading-relaxed">The page you're looking for doesn't exist or has been moved. Let's get you back on track to saving on taxes.</p>
+        <a href="index.html" class="bg-wc-gold text-wc-black font-bold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] no-underline">Return to Home</a>
+    </main>
+
+    <footer class="bg-[#0F0F0F] border-t border-wc-gold/20 py-8 text-center">
+        <span class="text-[10px] text-wc-gray">Wealth Code Series — Built for W-2 Employees Who Are Done Overpaying</span>
+    </footer>
+</body>
+</html>

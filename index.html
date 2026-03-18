@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wealth Code 01 — W-2 Tax Optimization Blueprint | Save $4,000–$9,500 This Year</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.webp" type="image/webp">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'Arial', 'Helvetica', 'sans-serif'],
+                    },
+                    colors: {
+                        wc: {
+                            beige: "#F5EEDC",
+                            "soft-beige": "#EDE4CC",
+                            black: "#1A1A1A",
+                            gray: "#6F6A5E",
+                            gold: "#D4AF37",
+                            green: "#A8C5A0",
+                            coral: "#C97676",
+                            dark: "#1A1A1A",
+                            "near-black": "#0F0F0F",
+                        },
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'gold-pulse': 'goldPulse 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        goldPulse: {
+                            '0%, 100%': { boxShadow: '0 0 0 rgba(212, 175, 55, 0)' },
+                            '50%': { boxShadow: '0 0 30px rgba(212, 175, 55, 0.3)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { 
+            overflow-x: hidden; 
+            width: 100%; 
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .anim-fade-in { opacity: 0; transition: opacity 0.8s ease-out; }
+        .anim-fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .anim-slide-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .anim-slide-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        
+        .visible { opacity: 1; transform: translate(0, 0); }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Mobile menu styles */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Countup styles */
+        .count-up { display: inline-block; }
+    </style>
+</head>
+<body class="bg-wc-beige font-sans text-wc-black overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 h-12 md:h-16 flex items-center justify-between px-6 z-50 transition-all duration-300 bg-wc-beige border-b border-wc-gold/30">
+        <a href="#" class="flex items-center gap-1.5 no-underline">
+            <span class="text-base font-bold text-wc-black tracking-[1px]">WEALTH CODE</span>
+            <span class="text-[11px] text-wc-gray">Series</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7">
+            <a href="contact.html" class="text-[13px] text-wc-gray hover:text-wc-black transition-colors duration-200 no-underline">Contact</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-wc-black">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-wc-beige z-[60] flex flex-col items-center justify-center space-y-8 md:hidden">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-wc-black">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <a href="index.html" class="text-xl font-bold text-wc-black no-underline">Home</a>
+        <a href="contact.html" class="text-xl font-bold text-wc-black no-underline">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-[95vh] bg-wc-beige flex items-center pt-20 md:pt-16">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 md:py-24">
+            <!-- Mobile: image first -->
+            <div class="lg:hidden flex justify-center anim-slide-right">
+                <img src="hero-mockup-3d.png" alt="Wealth Code 01 — W-2 Tax Optimization Blueprint" class="w-52 sm:w-72 h-auto mix-blend-multiply drop-shadow-[0_20px_40px_rgba(0,0,0,0.25)] animate-float">
+            </div>
+
+            <!-- Left column -->
+            <div>
+                <div class="anim-fade-in flex items-center gap-3 mb-4 sm:mb-5">
+                    <div class="w-[3px] h-4 bg-wc-gold"></div>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-gray tracking-[2px] sm:tracking-[3px] uppercase">WEALTH CODE 01 — W-2 TAX OPTIMIZATION</span>
+                </div>
+
+                <h1 class="anim-fade-up text-[28px] sm:text-[36px] md:text-[52px] font-bold text-wc-black leading-[1.15] sm:leading-[1.2] max-w-[540px]">
+                    You Earn Good Money.<br>The IRS Takes Too Much of It.<br>Here's How to Take It Back.
+                </h1>
+
+                <p class="anim-fade-up text-base sm:text-lg text-wc-gray leading-[1.6] sm:leading-[1.7] max-w-[480px] mt-4 sm:mt-6">
+                    Most W-2 employees overpay the IRS by $4,000–$8,000 every year. Not because they're dishonest. Because nobody showed them the system. This is the system.
+                </p>
+
+                <div class="mt-5 sm:mt-7 space-y-1.5 sm:space-y-2">
+                    <div class="anim-fade-in flex items-start gap-2 text-[14px] sm:text-[15px] font-medium text-wc-black" style="transition-delay: 0ms">
+                        <span class="text-wc-green font-bold">✓</span><span>Three legal strategies — zero business ownership required</span>
+                    </div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[14px] sm:text-[15px] font-medium text-wc-black" style="transition-delay: 100ms">
+                        <span class="text-wc-green font-bold">✓</span><span>Real case studies — $4,224 and $9,500 saved last year</span>
+                    </div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[14px] sm:text-[15px] font-medium text-wc-black" style="transition-delay: 200ms">
+                        <span class="text-wc-green font-bold">✓</span><span>28 pages — 2026 numbers — zero filler</span>
+                    </div>
+                </div>
+
+                <p class="mt-4 sm:mt-5 text-[14px] font-semibold text-wc-black sm:text-sm">
+                    Day 1: Implement Shield One. Takes 15 minutes. Saves $2,200–$5,390 this year.
+                </p>
+
+                <a href="https://whop.com/checkout/plan_hBJRAdVAVaUoI" style="background-color: #D4AF37 !important; color: #1A1A1A !important;" class="mt-7 sm:mt-9 inline-block font-bold text-[15px] sm:text-[17px] px-7 sm:px-9 py-4 sm:py-[18px] w-full sm:w-[280px] text-center transition-all duration-300 hover:scale-[1.03] hover:brightness-90 active:scale-[0.98] rounded-lg no-underline">Get the System — $49</a>
+                
+
+
+                <p class="mt-2.5 sm:mt-3 text-wc-coral text-xs">⚡ Price increases soon.</p>
+                <p class="mt-2 sm:mt-2.5 text-sm text-[#2c2b2b] font-semibold">🔒 30-Day Money Back Guarantee</p>
+                <p class="mt-1.5 sm:mt-2 text-xs sm:text-[12px] font-semibold text-[#c1a333]"><span class="text-wc-gold">★★★★★</span> <span class="text-wc-black">1,400+ people already saved this strategy</span></p>
+            </div>
+
+            <!-- Right column — desktop -->
+            <div class="hidden lg:flex justify-center anim-slide-right">
+                <img src="hero-mockup-3d.png" alt="Wealth Code 01 — W-2 Tax Optimization Blueprint" class="w-80 h-auto mix-blend-multiply drop-shadow-[0_20px_40px_rgba(0,0,0,0.25)] animate-float">
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="bg-wc-soft-beige py-12 md:py-[100px]">
+        <div class="max-w-[700px] mx-auto px-4 sm:px-6 text-center">
+            <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">DOES THIS SOUND LIKE YOU?</span>
+            <h2 class="anim-fade-up text-[26px] sm:text-[32px] md:text-[42px] font-bold text-wc-black leading-[1.2] mt-3 sm:mt-4">
+                W-2 Employees Are the Most Taxed People in America.<br>And Most of Them Don't Know It.
+            </h2>
+            <div class="mt-7 sm:mt-9 text-left space-y-2 sm:space-y-3">
+                <div class="anim-fade-in flex items-start gap-2 sm:gap-3 text-[15px] sm:text-[17px] text-wc-black leading-[1.8] sm:leading-[2]">
+                    <span class="text-wc-gold font-bold mt-0.5 sm:mt-1">☑</span><span>You got a raise last year and somehow still felt broke</span>
+                </div>
+                <div class="anim-fade-in flex items-start gap-2 sm:gap-3 text-[15px] sm:text-[17px] text-wc-black leading-[1.8] sm:leading-[2]">
+                    <span class="text-wc-gold font-bold mt-0.5 sm:mt-1">☑</span><span>You have no idea what your actual tax rate is</span>
+                </div>
+                <div class="anim-fade-in flex items-start gap-2 sm:gap-3 text-[15px] sm:text-[17px] text-wc-black leading-[1.8] sm:leading-[2]">
+                    <span class="text-wc-gold font-bold mt-0.5 sm:mt-1">☑</span><span>You've Googled "how to pay less taxes" and found nothing useful</span>
+                </div>
+                <div class="anim-fade-in flex items-start gap-2 sm:gap-3 text-[15px] sm:text-[17px] text-wc-black leading-[1.8] sm:leading-[2]">
+                    <span class="text-wc-gold font-bold mt-0.5 sm:mt-1">☑</span><span>You assumed tax optimization was only for rich people or business owners</span>
+                </div>
+                <div class="anim-fade-in flex items-start gap-2 sm:gap-3 text-[15px] sm:text-[17px] text-wc-black leading-[1.8] sm:leading-[2]">
+                    <span class="text-wc-gold font-bold mt-0.5 sm:mt-1">☑</span><span>Nobody has ever sat down and shown you how this actually works</span>
+                </div>
+            </div>
+            <p class="mt-5 sm:mt-7 text-base sm:text-lg font-medium italic text-wc-gray">If you nodded at even one of these — you're in the right place.</p>
+            <div class="mt-7 sm:mt-9 rounded-lg p-5 sm:p-7 text-left text-[14px] sm:text-base italic text-wc-black bg-wc-coral/10 border-l-4 border-wc-coral">
+                The average W-2 employee overpays the IRS by $4,000–$8,000 every year. Not because they're doing anything wrong. Because the system was never explained to them.
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="bg-wc-beige py-12 md:py-[100px]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">THE DIFFERENCE ONE TAX SEASON MAKES</span>
+                <h2 class="anim-fade-up text-[26px] sm:text-[32px] md:text-[42px] font-bold text-wc-black leading-[1.2] mt-3 sm:mt-4 max-w-[680px] mx-auto">
+                    Same Salary. Same Job.<br>Completely Different Tax Bill.
+                </h2>
+                <p class="text-sm sm:text-base text-wc-gray mt-3 sm:mt-4">This is what changes when you stop guessing and start using the system.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 mt-8 sm:mt-12">
+                <div class="anim-fade-up rounded-2xl p-5 sm:p-10 bg-[#2A2A2A] border border-wc-coral/60">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-coral tracking-[2px] sm:tracking-[3px]">BEFORE</span>
+                    <p class="text-[13px] sm:text-sm text-white mt-2">W-2 Employee — No Strategy</p>
+                    <hr class="border-wc-coral/40 my-4 sm:my-5">
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm text-wc-gray py-1 gap-1"><span>401(k) — Contributing 3%</span><span>Saving: $<span class="count-up" data-target="0">0</span> extra</span></div>
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm text-wc-gray py-1 gap-1"><span>HSA — Not using it</span><span>Saving: $<span class="count-up" data-target="0">0</span></span></div>
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm text-wc-gray py-1 gap-1"><span>Side Hustle — No deductions</span><span>Saving: $<span class="count-up" data-target="0">0</span></span></div>
+                    <hr class="border-wc-coral/60 my-4 sm:my-5 border-2">
+                    <span class="text-[11px] sm:text-[12px] font-bold text-wc-coral tracking-[2px]">OVERPAYING THE IRS</span>
+                    <p class="text-[32px] sm:text-[48px] font-bold text-wc-coral mt-1">$<span class="count-up" data-target="7000">0</span>–$<span class="count-up" data-target="8000">0</span></p>
+                </div>
+                <div class="anim-fade-up rounded-2xl p-5 sm:p-10 bg-[#1A1A1A] border border-wc-gold/80 shadow-[0_0_30px_rgba(212,175,55,0.15)]">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-green tracking-[2px] sm:tracking-[3px]">AFTER</span>
+                    <p class="text-[13px] sm:text-sm text-white mt-2">W-2 Employee — Wealth Code System</p>
+                    <hr class="border-wc-gold/40 my-4 sm:my-5">
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm py-1 gap-1"><span class="text-white">401(k) Maxed at $24,500</span><span class="text-wc-green">+$<span class="count-up" data-target="4070">0</span></span></div>
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm py-1 gap-1"><span class="text-white">HSA Family $8,750</span><span class="text-wc-green">+$<span class="count-up" data-target="1925">0</span></span></div>
+                    <div class="flex flex-col sm:flex-row justify-between text-[12px] sm:text-sm py-1 gap-1"><span class="text-white">Side Hustle Write-Offs</span><span class="text-wc-green">+$<span class="count-up" data-target="1735">0</span></span></div>
+                    <hr class="border-wc-gold/60 my-4 sm:my-5 border-2">
+                    <span class="text-[11px] sm:text-[12px] font-bold text-wc-gold tracking-[2px]">TOTAL KEPT THIS YEAR</span>
+                    <p class="text-[32px] sm:text-[48px] font-bold text-wc-gold mt-1">$<span class="count-up" data-target="9500">0</span>+</p>
+                </div>
+            </div>
+            <p class="text-[15px] sm:text-[17px] italic text-wc-gray text-center mt-7 sm:mt-10">Same paycheck. Same job. Same year. The only difference was knowing where to look.</p>
+        </div>
+    </section>
+
+    <!-- Three Shields Section -->
+    <section class="bg-wc-soft-beige py-12 md:py-[100px]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">THE SOLUTION</span>
+                <h2 class="anim-fade-up text-[26px] sm:text-[32px] md:text-[42px] font-bold text-wc-black leading-[1.2] mt-3 sm:mt-4 max-w-[760px] mx-auto">
+                    The Wealthy Don't Pay Less Because They Cheat.<br>They Pay Less Because They Know These Three Things.
+                </h2>
+                <p class="text-sm sm:text-base text-wc-gray mt-3 sm:mt-4">Three legal tools sitting inside the existing tax code. Available to every W-2 employee. Almost never used.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 mt-8 sm:mt-12">
+                <div class="anim-fade-up bg-wc-beige rounded-2xl p-6 sm:p-9 text-center flex flex-col transition-all duration-300 hover:scale-[1.02] border border-wc-gold/30">
+                    <div class="flex justify-center">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="sm:w-16 sm:h-16"><path d="M32 4L8 16V30C8 46 18 56 32 60C46 56 56 46 56 30V16L32 4Z" stroke="#D4AF37" stroke-width="2.5" fill="none"></path></svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-wc-gray tracking-[2px] mt-4 sm:mt-5">SHIELD ONE</span>
+                    <h3 class="text-[20px] sm:text-[22px] font-bold text-wc-black mt-2">401(k) Optimization Code</h3>
+                    <p class="text-[13px] sm:text-sm text-wc-gray leading-[1.7] mt-3 flex-1">Most W-2 employees contribute just enough to get the match — and leave thousands in tax savings on the table every single year.</p>
+                    <hr class="border-wc-gold/30 my-4 sm:my-5">
+                    <span class="text-[14px] sm:text-[15px] font-bold text-wc-gold">Saves $2,200–$5,390 per year</span>
+                </div>
+                <div class="anim-fade-up bg-wc-beige rounded-2xl p-6 sm:p-9 text-center flex flex-col transition-all duration-300 hover:scale-[1.02] border border-wc-gold/30">
+                    <div class="flex justify-center">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="sm:w-16 sm:h-16"><path d="M32 4L8 16V30C8 46 18 56 32 60C46 56 56 46 56 30V16L32 4Z" stroke="#D4AF37" stroke-width="2.5" fill="none"></path></svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-wc-gray tracking-[2px] mt-4 sm:mt-5">SHIELD TWO</span>
+                    <h3 class="text-[20px] sm:text-[22px] font-bold text-wc-black mt-2">HSA Wealth Engine</h3>
+                    <p class="text-[13px] sm:text-sm text-wc-gray leading-[1.7] mt-3 flex-1">The only triple tax-free account in existence. Tax-free in. Tax-free growth. Tax-free out. Most W-2 employees have a qualifying health plan and still don't use it.</p>
+                    <hr class="border-wc-gold/30 my-4 sm:my-5">
+                    <span class="text-[14px] sm:text-[15px] font-bold text-wc-gold">Saves $968–$1,925 per year</span>
+                </div>
+                <div class="anim-fade-up bg-wc-beige rounded-2xl p-6 sm:p-9 text-center flex flex-col transition-all duration-300 hover:scale-[1.02] border border-wc-gold/30">
+                    <div class="flex justify-center">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="sm:w-16 sm:h-16"><path d="M32 4L8 16V30C8 46 18 56 32 60C46 56 56 46 56 30V16L32 4Z" stroke="#D4AF37" stroke-width="2.5" fill="none"></path></svg>
+                    </div>
+                    <span class="text-[10px] font-bold text-wc-gray tracking-[2px] mt-4 sm:mt-5">SHIELD THREE</span>
+                    <h3 class="text-[20px] sm:text-[22px] font-bold text-wc-black mt-2">Side Hustle Write-Off System</h3>
+                    <p class="text-[13px] sm:text-sm text-wc-gray leading-[1.7] mt-3 flex-1">A side hustle isn't just extra income. It's a legal key that unlocks an entirely separate category of tax deductions completely unavailable to pure W-2 employees.</p>
+                    <hr class="border-wc-gold/30 my-4 sm:my-5">
+                    <span class="text-[14px] sm:text-[15px] font-bold text-wc-gold">Saves $1,440–$3,000+ per year</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whats Inside Section -->
+    <section class="bg-wc-beige py-12 md:py-[100px]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+            <!-- Left — mockup -->
+            <div class="flex justify-center">
+                <img src="hero-mockup-3d.png" alt="Wealth Code 01 pages" class="w-48 sm:w-72 h-auto mix-blend-multiply drop-shadow-[0_16px_40px_rgba(0,0,0,0.15)]">
+            </div>
+
+            <!-- Right -->
+            <div>
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">WHAT'S INSIDE</span>
+                <h2 class="anim-fade-up text-[24px] sm:text-[30px] md:text-[38px] font-bold text-wc-black leading-[1.2] mt-3 sm:mt-4">
+                    Everything They Should Have Taught You About Taxes But Didn't. In 28 Pages.
+                </h2>
+
+                <div class="mt-6 sm:mt-8 space-y-0.5 sm:space-y-1">
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 0ms"><span class="text-wc-gold font-bold">◆</span><span>The Three Tax Shields Framework — the complete system in one place</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 100ms"><span class="text-wc-gold font-bold">◆</span><span>The 401(k) Optimization Code — make $24,500 invisible to the IRS</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 200ms"><span class="text-wc-gold font-bold">◆</span><span>The HSA Wealth Engine — the triple tax-free account most people ignore</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 300ms"><span class="text-wc-gold font-bold">◆</span><span>The Side Hustle Write-Off System — unlock deductions without a full business</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 400ms"><span class="text-wc-gold font-bold">◆</span><span>The Write-Off Vault — 42 legal deductions most W-2 earners never claim</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 500ms"><span class="text-wc-gold font-bold">◆</span><span>The Audit-Proof Documentation System — protect every deduction you take</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 600ms"><span class="text-wc-gold font-bold">◆</span><span>The Wealth Code Case Files — real people, real numbers, real results</span></div>
+                    <div class="anim-fade-in flex items-start gap-2 text-[13px] sm:text-[15px] text-wc-black leading-[1.8] sm:leading-[2]" style="transition-delay: 700ms"><span class="text-wc-gold font-bold">◆</span><span>The 30-Day Activation Sprint — implement everything in one month</span></div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 sm:gap-3 mt-6 sm:mt-8">
+                    <span class="bg-wc-soft-beige border border-wc-gold rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-[12px] font-bold text-wc-black">28 Pages</span>
+                    <span class="bg-wc-soft-beige border border-wc-gold rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-[12px] font-bold text-wc-black">45 Min Read</span>
+                    <span class="bg-wc-soft-beige border border-wc-gold rounded-full px-4 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-[12px] font-bold text-wc-black">2026 Tax Data</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="bg-wc-soft-beige py-12 md:py-[100px]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">REAL RESULTS</span>
+                <h2 class="anim-fade-up text-[26px] sm:text-[32px] md:text-[42px] font-bold text-wc-black leading-[1.2] mt-3 sm:mt-4 max-w-[680px] mx-auto">
+                    Two W-2 Employees. Two Tax Seasons.<br>Two Very Different Outcomes.
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 mt-8 sm:mt-12">
+                <!-- Jessica -->
+                <div class="anim-fade-up rounded-2xl p-6 sm:p-10 bg-[#1A1A1A] border border-wc-gold/40">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-gray tracking-[2px] sm:tracking-[3px]">CASE FILE 01</span>
+                    <hr class="border-wc-gold/30 my-3 sm:my-4">
+                    <p class="text-[13px] sm:text-sm text-white">Jessica. Age 28. $60,000 W-2 salary.</p>
+                    <p class="text-[13px] sm:text-sm text-wc-gray">No prior tax knowledge. No side hustle. No LLC.</p>
+                    <hr class="border-wc-gold/20 my-4 sm:my-5">
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">401(k) Optimization</span><span class="text-wc-green">+$1,804</span></div>
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">HSA Strategy</span><span class="text-wc-green">+$968</span></div>
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">Side Hustle Write-Offs</span><span class="text-wc-green">+$1,452</span></div>
+                    <hr class="border-wc-gold/40 my-4 sm:my-5">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-gold tracking-[2px]">TOTAL SAVED THIS YEAR</span>
+                    <p class="text-[36px] sm:text-[52px] font-bold text-wc-gold mt-1">$<span class="count-up" data-target="4224">0</span></p>
+                </div>
+                <!-- Marcus -->
+                <div class="anim-fade-up rounded-2xl p-6 sm:p-10 bg-[#1A1A1A] border border-wc-gold/40">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-gray tracking-[2px] sm:tracking-[3px]">CASE FILE 02</span>
+                    <hr class="border-wc-gold/30 my-3 sm:my-4">
+                    <p class="text-[13px] sm:text-sm text-white">Marcus. Age 34. $100,000 W-2 salary.</p>
+                    <p class="text-[13px] sm:text-sm text-wc-gray">Married. Family HSA. Small photography side hustle.</p>
+                    <hr class="border-wc-gold/20 my-4 sm:my-5">
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">401(k) Max Contribution</span><span class="text-wc-green">+$4,070</span></div>
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">Family HSA Strategy</span><span class="text-wc-green">+$1,925</span></div>
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">Side Hustle Write-Offs</span><span class="text-wc-green">+$1,735</span></div>
+                    <div class="flex justify-between text-[13px] sm:text-sm py-1"><span class="text-white">SEP-IRA Contribution</span><span class="text-wc-green">+$770</span></div>
+                    <hr class="border-wc-gold/40 my-4 sm:my-5">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-wc-gold tracking-[2px]">TOTAL SAVED THIS YEAR</span>
+                    <p class="text-[36px] sm:text-[52px] font-bold text-wc-gold mt-1">$<span class="count-up" data-target="9500">0</span>+</p>
+                </div>
+            </div>
+            <p class="text-[15px] sm:text-[17px] italic text-wc-gray text-center mt-7 sm:mt-10">The tax code didn't change. Their knowledge of it did.</p>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="bg-wc-beige py-12 md:py-[100px] overflow-hidden">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
+            <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">WHAT W-2 EMPLOYEES ARE SAYING</span>
+            <h2 class="anim-fade-up text-[26px] sm:text-[30px] md:text-[38px] font-bold text-wc-black mt-3 sm:mt-4">Real People. Real Tax Seasons. Real Results.</h2>
+        </div>
+
+        <div class="mt-8 sm:mt-12 relative group">
+            <div class="marquee-container">
+                <div class="marquee-content">
+                    <!-- Review Items (repeated twice for loop) -->
+                    <div class="flex gap-4 sm:gap-6 px-4">
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I've had the same accountant for four years. He has never once mentioned any of this. I implemented the 401(k) strategy the same week I read this. Took me 20 minutes."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Jessica M.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Marketing Coordinator · $58,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"Honestly I bought this expecting to already know most of it. I didn't know most of it. The HSA section alone was worth ten times what I paid."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Daniel K.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Software Engineer · $95,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I kept putting off doing anything about my taxes because it felt overwhelming. This didn't feel overwhelming. It felt like someone finally just explained it to me."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Priya S.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Registered Nurse · $72,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"My wife and I both work W-2 jobs. Between the family HSA and maxing the 401(k) we're looking at saving close to $7,000 this year. For $49 that's genuinely insane math."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Marcus T.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Project Manager · $104,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I followed Zeko for a while before buying this. The free content is good. This is better. The side hustle deduction section changed how I'm thinking about my photography work completely."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Aisha R.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Teacher · $54,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I was skeptical because I've seen a lot of finance content that turns out to be obvious stuff I already knew. This wasn't that. Specifically the part about treating a side hustle as a tax vehicle — I hadn't thought about it that way."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Ryan B.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Financial Analyst · $88,000/year</p>
+                        </div>
+                    </div>
+                    <!-- Repeated Reviews for infinite loop -->
+                    <div class="flex gap-4 sm:gap-6 px-4">
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I've had the same accountant for four years. He has never once mentioned any of this. I implemented the 401(k) strategy the same week I read this. Took me 20 minutes."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Jessica M.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Marketing Coordinator · $58,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"Honestly I bought this expecting to already know most of it. I didn't know most of it. The HSA section alone was worth ten times what I paid."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Daniel K.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Software Engineer · $95,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I kept putting off doing anything about my taxes because it felt overwhelming. This didn't feel overwhelming. It felt like someone finally just explained it to me."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Priya S.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Registered Nurse · $72,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"My wife and I both work W-2 jobs. Between the family HSA and maxing the 401(k) we're looking at saving close to $7,000 this year. For $49 that's genuinely insane math."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Marcus T.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Project Manager · $104,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I followed Zeko for a while before buying this. The free content is good. This is better. The side hustle deduction section changed how I'm thinking about my photography work completely."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Aisha R.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Teacher · $54,000/year</p>
+                        </div>
+                        <div class="w-[260px] sm:w-[320px] shrink-0 bg-wc-soft-beige rounded-xl p-5 sm:p-7 border border-wc-gold/40">
+                            <p class="text-wc-gold text-sm sm:text-base mb-3 sm:mb-4">★★★★★</p>
+                            <p class="text-[13px] sm:text-[15px] italic text-wc-black leading-[1.6] sm:leading-[1.7]">"I was skeptical because I've seen a lot of finance content that turns out to be obvious stuff I already knew. This wasn't that. Specifically the part about treating a side hustle as a tax vehicle — I hadn't thought about it that way."</p>
+                            <hr class="border-wc-gold/30 my-3 sm:my-4">
+                            <p class="text-[12px] sm:text-[13px] font-bold text-wc-black">Ryan B.</p>
+                            <p class="text-[11px] sm:text-[12px] text-wc-gray">Financial Analyst · $88,000/year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid CTA Section -->
+    <section class="bg-wc-beige py-[60px] md:py-[100px]">
+        <div class="max-w-[600px] mx-auto px-6 text-center">
+            <h2 class="text-[28px] md:text-[32px] font-bold text-wc-black">Ready to Stop Overpaying the IRS?</h2>
+            
+            <div class="mx-auto mt-8 sm:mt-10 max-w-[480px] rounded-[16px] p-6 sm:p-10 bg-wc-beige border-2 border-wc-gold shadow-[0_8px_40px_rgba(212,175,55,0.15)]">
+                <p class="text-center font-bold mb-5 sm:mb-6 text-[11px] text-wc-gold tracking-[3px] uppercase">EVERYTHING INCLUDED TODAY</p>
+                <div class="space-y-1">
+                    <div class="flex items-start gap-2 border-b border-wc-gold/10 leading-[1.9]">
+                        <span class="font-bold shrink-0 text-[16px] text-wc-green">✓</span><span class="text-[13px] sm:text-[15px] text-wc-black">28-Page W-2 Tax Optimization Blueprint</span>
+                    </div>
+                    <div class="flex items-start gap-2 border-b border-wc-gold/10 leading-[1.9]">
+                        <span class="font-bold shrink-0 text-[16px] text-wc-green">✓</span><span class="text-[13px] sm:text-[15px] text-wc-black">Master Deduction Checklist — 42 deductions</span>
+                    </div>
+                    <div class="flex items-start gap-2 border-b border-wc-gold/10 leading-[1.9]">
+                        <span class="font-bold shrink-0 text-[16px] text-wc-green">✓</span><span class="text-[13px] sm:text-[15px] text-wc-black">30-Day Activation Sprint</span>
+                    </div>
+                    <div class="flex items-start gap-2 border-b border-wc-gold/10 leading-[1.9]">
+                        <span class="font-bold shrink-0 text-[16px] text-wc-green">✓</span><span class="text-[13px] sm:text-[15px] text-wc-black">Wealth Code Case Files — real numbers</span>
+                    </div>
+                    <div class="flex items-start gap-2 border-b border-wc-gold/10 leading-[1.9]">
+                        <span class="font-bold shrink-0 text-[16px] text-wc-green">✓</span><span class="text-[13px] sm:text-[15px] text-wc-black">2026 Updated Tax Data</span>
+                    </div>
+                </div>
+                <div class="my-5 sm:my-6 h-px bg-wc-gold/60"></div>
+                <div class="price-row flex justify-between items-center gap-2">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-[12px] sm:text-[14px] text-wc-gray">Total Value</span>
+                        <span class="relative text-[12px] sm:text-[14px] text-wc-gray">
+                            $197
+                            <span class="strike-line absolute left-0 top-1/2 h-[2px] bg-wc-coral w-0 transition-all duration-700"></span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-[12px] sm:text-[14px] text-wc-gray">Pay Today:</span>
+                        <span class="final-price-text font-bold text-[26px] sm:text-[32px] text-wc-gold">$49</span>
+                    </div>
+                </div>
+                <a href="https://whop.com/checkout/plan_hBJRAdVAVaUoI" style="background-color: #D4AF37 !important; color: #1A1A1A !important;" class="mt-7 sm:mt-9 block font-bold text-[15px] sm:text-[17px] rounded-lg py-4 sm:py-[18px] w-full text-center transition-all duration-300 hover:scale-[1.03] hover:brightness-90 active:scale-[0.98] no-underline">
+                    I'm Ready — $49
+                </a>
+                <p class="mt-3 sm:mt-4 text-[12px] sm:text-[13px] text-wc-gray text-center">
+                    🔒 30-Day Money Back Guarantee — Full refund if you don't save more than $49. No questions. No hoops.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section class="bg-wc-soft-beige py-12 md:py-[100px]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+            <div class="anim-slide-left flex flex-col items-center">
+                <div class="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] rounded-full overflow-hidden flex items-center justify-center border-[3px] border-wc-gold shadow-[0_8px_30px_rgba(0,0,0,0.10)]">
+                    <img src="author-photo.webp" alt="Zeko - Wealth Strategist" class="w-full h-full object-cover object-center">
+                </div>
+                <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
+                    <div class="bg-wc-beige border border-wc-gold rounded-lg px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-[12px] font-bold text-wc-black flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-wc-gold inline-block"></span>97K+ Community on Instagram
+                    </div>
+                    <div class="bg-wc-beige border border-wc-gold rounded-lg px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-[12px] font-bold text-wc-black flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-wc-gold inline-block"></span>Helped 1,400+ W-2 Employees Save on Taxes
+
+                    </div>
+                </div>
+            </div>
+            <div class="anim-fade-up">
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold">THE MIND BEHIND WEALTH CODE</span>
+                <h2 class="text-[30px] sm:text-[36px] md:text-[42px] font-bold text-wc-black mt-3 sm:mt-4">HI, I'm Zeko</h2>
+                <p class="text-[14px] sm:text-base text-wc-gray leading-[1.7] sm:leading-[1.8] mt-4 sm:mt-6">I used to watch wealthy people pay almost nothing in taxes while W-2 employees handed over 30–40% of every paycheck without question. The difference wasn't income. It wasn't connections. It was knowledge.</p>
+                <p class="text-[14px] sm:text-base text-wc-gray leading-[1.7] sm:leading-[1.8] mt-3 sm:mt-4">So I learned the system — and built a platform to teach it. Over 97K+ followers later — this is the most complete version of everything I've taught. In 28 pages.</p>
+                <a href="https://www.instagram.com/zekoglobal/" target="_blank" class="inline-block mt-4 sm:mt-6 text-[14px] sm:text-[15px] font-bold text-wc-gold no-underline">→ Follow on Instagram: @zekoglobal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Stack Section -->
+    <section class="bg-wc-beige py-12 md:py-[100px]">
+        <div class="max-w-[640px] mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-[15px] font-bold tracking-[3px] text-wc-gold uppercase">EVERYTHING YOU GET TODAY</span>
+                <h2 class="text-[28px] sm:text-[36px] md:text-[42px] font-bold text-wc-black mt-4 sm:mt-6 leading-[1.1] tracking-tight">
+                    Here's What's Inside the $49<br>That Saves You Thousands
+                </h2>
+            </div>
+
+            <div class="mt-10 sm:mt-14 space-y-0">
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>W-2 Tax Optimization Blueprint
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">$97 value</span>
+                </div>
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>Master Deduction Checklist
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">$27 value</span>
+                </div>
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>The Resource Stack
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">$17 value</span>
+                </div>
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>30-Day Activation Sprint
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">$27 value</span>
+                </div>
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>Wealth Code Case Files
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">$29 value</span>
+                </div>
+                <div class="flex justify-between items-center py-4 sm:py-5 border-b border-wc-gold/15">
+                    <div class="flex items-center gap-3 text-[15px] sm:text-[17px] text-wc-black">
+                        <span class="text-wc-green font-bold text-lg">✓</span>2026 Updated Tax Numbers
+                    </div>
+                    <span class="text-[14px] sm:text-[16px] text-wc-gray">Free</span>
+                </div>
+            </div>
+
+            <div class="mt-6 sm:mt-8">
+                <div class="flex justify-between items-center py-2">
+                    <span class="text-[15px] sm:text-[17px] text-wc-gray">Total Value</span>
+                    <span class="relative text-[15px] sm:text-[17px] text-wc-gray font-medium">
+                        $197
+                        <span class="strike-line absolute left-0 top-1/2 h-[1.5px] bg-wc-coral w-0 transition-all duration-700"></span>
+                    </span>
+                </div>
+                <div class="flex justify-between items-start mt-4">
+                    <span class="text-[17px] sm:text-[19px] font-bold text-wc-black">Your Price Today</span>
+                    <div class="text-right">
+                        <div class="final-price-text text-[42px] sm:text-[52px] font-bold text-wc-gold leading-none">
+                            $49
+                        </div>
+                        <div class="text-wc-green font-bold text-[14px] sm:text-[16px] mt-1">You Save $148</div>
+                    </div>
+                </div>
+                
+                <a href="https://whop.com/checkout/plan_hBJRAdVAVaUoI" style="background-color: #D4AF37 !important; color: #1A1A1A !important;" class="mt-8 block font-bold text-[15px] sm:text-[17px] rounded-lg py-4 sm:py-[18px] w-full text-center transition-all duration-300 hover:scale-[1.03] hover:brightness-90 active:scale-[0.98] no-underline">
+                    Get Full Access — $49
+                </a>
+                <p class="mt-3 text-[12px] sm:text-[13px] text-wc-gray text-center">
+                    🔒 30-Day Money Back Guarantee — Full refund if you don't save more than $49. No questions. No hoops.
+                </p>
+            </div>
+
+            <p class="text-[14px] sm:text-[16px] italic text-wc-gray text-center mt-12 sm:mt-16 leading-relaxed max-w-[580px] mx-auto">
+                Most readers save the purchase price in taxes within the first week of implementing Shield One alone.
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-wc-beige py-12 md:py-[100px]">
+        <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] text-wc-gold uppercase">GOT QUESTIONS?</span>
+                <h2 class="anim-fade-up text-[26px] sm:text-[30px] md:text-[38px] font-bold text-wc-black mt-3 sm:mt-4">
+                    Everything You Need to Know Before You Buy
+                </h2>
+            </div>
+
+            <div class="mt-8 sm:mt-10">
+                <!-- FAQ Items -->
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">Is this legal?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">100%. Every strategy in this guide exists inside the IRS tax code. This isn't a loophole — it's the system working exactly as designed. Wealthy people use these strategies every year. W-2 employees just were never told about them. Take this guide to your CPA. Watch them confirm every word.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">I know nothing about taxes. Is this too advanced?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">This was written assuming zero prior tax knowledge. No jargon. No confusing forms. Just plain English with real dollar examples. If you can read a bank statement — you can implement this guide.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">What if I don't have a side hustle yet?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">Two of the three shields work immediately with zero side hustle. Shield One and Two alone save most readers $3,000–$7,000 this year. Shield Three shows you exactly how to start the right one — including the 11 lowest-barrier options for W-2 employees.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">How is this different from free YouTube videos?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">YouTube gives you scattered 10-minute videos — some outdated, some wrong, all interrupted by sponsors. This is 28 organized pages with 2026 numbers, real case studies, and zero filler. You could spend 40 hours searching YouTube for this. Or 45 minutes reading this. Same information. Completely different experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">What format is it and what do I need?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">PDF. Works on every device — phone, tablet, laptop. No app. No subscription. No account required. Instant download the second payment processes.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">When do I get access?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">Immediately. The download link hits your inbox the second payment confirms. No waiting. No approval. No confirmation loop.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-wc-gold/20">
+                    <button class="faq-btn w-full flex items-center justify-between py-4 sm:py-5 text-left">
+                        <span class="text-[15px] sm:text-[17px] font-bold text-wc-black pr-3 sm:pr-4">What is the refund policy?</span>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-wc-gray shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 border-l-[3px] border-transparent pl-0">
+                        <p class="text-[14px] sm:text-[15px] text-wc-gray leading-[1.7] sm:leading-[1.8] pb-4 sm:pb-5">Implement the strategies. If you don't save more than the $49 purchase price in taxes this year — email us within 30 days. Full refund. No questions. No hoops. The guide saves most readers $3,000+. The risk is entirely ours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="bg-wc-soft-beige py-12 md:py-[100px]">
+        <div class="max-w-[700px] mx-auto px-4 sm:px-6 text-center">
+            <div class="anim-fade-in flex justify-center">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 sm:w-20 sm:h-20"><path d="M32 4L8 16V30C8 46 18 56 32 60C46 56 56 46 56 30V16L32 4Z" stroke="#D4AF37" stroke-width="2.5" fill="none"></path></svg>
+            </div>
+            <span class="text-[15px] font-bold tracking-[2px] sm:tracking-[3px] mt-4 sm:mt-6 block text-wc-gold uppercase">OUR PROMISE</span>
+            <h2 class="anim-fade-up text-[28px] sm:text-[36px] md:text-[48px] font-bold text-wc-black leading-[1.2] mt-4 sm:mt-5 max-w-[720px] mx-auto">30-Day Money Back Guarantee.</h2>
+            <p class="anim-fade-up text-[18px] sm:text-[22px] md:text-[26px] font-semibold text-wc-black leading-[1.3] mt-3 sm:mt-4 max-w-[720px] mx-auto">Try It. If It Doesn't Save You More Than $49 — Full Refund.</p>
+            <p class="text-sm sm:text-base text-wc-gray mt-3 sm:mt-4">No questions. No hoops. The risk is entirely ours.</p>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="cta" class="py-12 md:py-[100px]" style="background: #1A1A1A">
+        <div class="max-w-[720px] mx-auto px-4 sm:px-6 text-center">
+            <h2 class="anim-fade-up text-[28px] sm:text-[36px] md:text-[48px] font-bold text-white leading-[1.2]">
+                You've Read This Far. You Know This Is For You.<br>There's Only One Thing Left to Do.
+            </h2>
+            <p class="text-[15px] sm:text-[17px] text-wc-gray max-w-[580px] mx-auto leading-[1.7] sm:leading-[1.8] mt-4 sm:mt-6">
+                The three shields take 15 minutes to start implementing. The 401(k) optimization alone saves most readers $2,200–$5,390 this year. That's not a projection — that's the math on 2026 tax rates applied to a standard W-2 salary. The strategies exist whether you use them or not. The question is whether you do.
+            </p>
+
+            <div class="bg-wc-beige rounded-[16px] sm:rounded-[20px] p-7 sm:p-12 max-w-[500px] mx-auto mt-8 sm:mt-12" style="animation: goldPulse 5s ease-in-out infinite">
+                <img src="hero-mockup-3d.png" alt="Wealth Code 01" class="w-[90px] sm:w-[120px] h-auto mx-auto mix-blend-multiply">
+                <p class="text-[20px] sm:text-[22px] font-bold text-wc-black mt-3 sm:mt-4">Wealth Code 01</p>
+                <p class="text-[13px] sm:text-sm text-wc-gray mt-1">W-2 Tax Optimization Blueprint</p>
+                <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-3 sm:mt-4 text-[12px] sm:text-[13px] text-wc-black">
+                    <span>✓ 28 Pages</span>
+                    <span>✓ Instant Download</span>
+                    <span>✓ 2026 Data</span>
+                </div>
+                <p class="text-[12px] sm:text-[13px] italic text-wc-gray mt-3 sm:mt-4">
+                    Join 1,400+ W-2 employees who already have the system.
+                </p>
+                <a href="https://whop.com/checkout/plan_hBJRAdVAVaUoI" style="background-color: #D4AF37 !important; color: #1A1A1A !important;" class="mt-4 sm:mt-5 block font-bold text-[15px] sm:text-[17px] rounded-lg py-4 sm:py-[18px] w-full text-center transition-all duration-300 hover:scale-[1.03] hover:brightness-90 active:scale-[0.98] no-underline">
+                    Start Saving Now — $49
+                </a>
+                <p class="mt-2 sm:mt-2.5 text-[11px] sm:text-[12px] text-wc-coral">⚡ Launch price ends soon.</p>
+                <p class="mt-2.5 sm:mt-3 text-[12px] sm:text-[13px] text-wc-gray">
+                    🔒 30-Day Money Back Guarantee — Full refund if you don't save more than $49. No questions. No hoops.
+                </p>
+                <p class="mt-2.5 sm:mt-3 text-[14px] text-wc-gray text-center">🔒 Secure checkout</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F0F0F] border-t border-wc-gold/20">
+        <div class="max-w-[1100px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <span class="text-base font-bold text-white">WEALTH CODE</span>
+                <span class="text-xs text-wc-gray ml-1.5">Series</span>
+                <p class="text-[11px] text-wc-gray mt-2">© 2026 Zeko | Wealth Strategist</p>
+            </div>
+            <div class="space-y-2">
+                <a href="privacy-policy.html" class="block text-[13px] text-wc-gray hover:text-white transition-colors duration-200 no-underline">Privacy Policy</a>
+                <a href="disclaimer.html" class="block text-[13px] text-wc-gray hover:text-white transition-colors duration-200 no-underline">Disclaimer</a>
+                <a href="terms-of-service.html" class="block text-[13px] text-wc-gray hover:text-white transition-colors duration-200 no-underline">Terms of Service</a>
+                <a href="refund-policy.html" class="block text-[13px] text-wc-gray hover:text-white transition-colors duration-200 no-underline">Refund Policy</a>
+                <a href="contact.html" class="block text-[13px] text-wc-gray hover:text-white transition-colors duration-200 no-underline">Contact</a>
+            </div>
+        </div>
+        <div class="text-center py-5 border-t border-wc-gold/20">
+            <span class="text-[10px] text-wc-gray">Wealth Code Series — Built for W-2 Employees Who Are Done Overpaying</span>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 h-14 sm:h-16 flex items-center justify-between px-3 sm:px-5 md:hidden" style="background: #1A1A1A; border-top: 2px solid #D4AF37;">
+        <span class="text-[12px] text-white">⚡ $49 — Price increases soon</span>
+        <a href="https://whop.com/checkout/plan_hBJRAdVAVaUoI" style="background-color: #D4AF37 !important; color: #1A1A1A !important;" class="font-bold text-[13px] sm:text-sm rounded-lg px-4 sm:px-5 py-2 sm:py-2.5 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] no-underline">Get Instant Access →</a>
+    </div>
+
+    <script>
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Special case for Value Stack strike and price
+                    if (entry.target.classList.contains('strike-line')) {
+                        entry.target.style.width = '100%';
+                        // Find the sibling/parent price text to show
+                        const parentRow = entry.target.closest('.price-row') || entry.target.closest('.mt-3');
+                        if (parentRow) {
+                            const finalPrice = parentRow.querySelector('.final-price-text');
+                            if (finalPrice) {
+                                setTimeout(() => {
+                                    finalPrice.style.opacity = '1';
+                                }, 700);
+                            }
+                        }
+                    }
+
+                    // Count-up animation
+                    if (entry.target.classList.contains('count-up')) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        const duration = 1500;
+                        const start = 0;
+                        const startTime = performance.now();
+
+                        const animate = (currentTime) => {
+                            const progress = Math.min((currentTime - startTime) / duration, 1);
+                            const currentCount = Math.floor(progress * target);
+                            entry.target.innerText = currentCount.toLocaleString();
+                            if (progress < 1) {
+                                requestAnimationFrame(animate);
+                            }
+                        };
+                        requestAnimationFrame(animate);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.anim-fade-in, .anim-fade-up, .anim-slide-left, .anim-slide-right, .strike-line, .count-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('svg');
+                const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+
+                // Close all others
+                document.querySelectorAll('.faq-content').forEach(c => {
+                    c.style.maxHeight = '0px';
+                    c.style.opacity = '0';
+                    c.style.borderLeftColor = 'transparent';
+                    c.style.paddingLeft = '0px';
+                });
+                document.querySelectorAll('.faq-btn svg').forEach(i => i.style.transform = 'rotate(0deg)');
+
+                if (!isOpen) {
+                    content.style.maxHeight = '500px';
+                    content.style.opacity = '1';
+                    content.style.borderLeftColor = '#D4AF37';
+                    content.style.paddingLeft = '14px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.style.boxShadow = '0px 2px 20px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
